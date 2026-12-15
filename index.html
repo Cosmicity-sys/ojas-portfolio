@@ -56,14 +56,14 @@ document.getElementById('contactForm').addEventListener('submit',async e=>{
     name:d.get('sender'),
     email:d.get('email'),
     message:d.get('message'),
-    _subject:'New portfolio message from '+d.get('sender),
+    _subject:'New portfolio message from '+d.get('sender'),
     _honey:String(d.get('_honey')||'')
    })
   });
   const raw=await response.text();
   let result;
   try{result=JSON.parse(raw)}catch{throw new Error('The email service returned an unreadable response. Please try again.')}
-  if(!response.ok||result.success!==true)throw new Error(result.message||'The email service rejected the message. Please try again.');
+  if(!response.ok||String(result.success)!=='true')throw new Error(result.message||'The email service rejected the message. Please try again.');
   try{localStorage.setItem('portfolioLastMessageAt',String(Date.now()))}catch{}
   form.reset();
   showResult('success','Submission accepted','FormSubmit accepted your message. This confirms submission to the email service, not final inbox delivery. Check your inbox and Spam folder.');
